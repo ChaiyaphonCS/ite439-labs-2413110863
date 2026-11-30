@@ -64,20 +64,21 @@ String bmi(double weight, double height) {
 // ใบ้: ไม่ต้องเขียน for loop เอง ลองดู .reduce() หรือ .fold()
 //      เช่น list.reduce((a, b) => a > b ? a : b)
 // ------------------------------------------------------------
-String average(List<int> numbers) {
-  double avg = numbers.reduce((a, b) => a + b) / numbers.length;
+String average(List<int> scores) {
+double avg = scores.reduce((a, b) => a + b) / scores.length;
   
   return avg.toStringAsFixed(2);
+
 }
 
-int highest(List<int> numbers) {
-  // TODO
-  return 0;
+int highest(List<int> scores) {
+
+  return scores.reduce((a, b) => a > b ? a : b);
 }
 
-int lowest(List<int> numbers) {
-  // TODO
-  return 0;
+int lowest(List<int> scores) {
+
+  return scores.reduce((a, b) => a < b ? a : b);
 }
 
 // ------------------------------------------------------------
@@ -98,8 +99,11 @@ const List<Map<String, dynamic>> students = [
 ];
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
-  // TODO
-  return [];
+final topStudentNames = list
+      .where((s) => (s['score'] as int) >= 80)
+      .map((n) => (n['name'] as String))
+      .toList();
+  return (topStudentNames);
 }
 
 // ------------------------------------------------------------
@@ -115,8 +119,8 @@ List<String> topStudentNames(List<Map<String, dynamic>> list) {
 //   ถ้าเขียน nickname!.length แล้ว nickname เป็น null จริงๆ จะเกิดอะไรขึ้น
 // ------------------------------------------------------------
 int nicknameLength(String? nickname) {
-  // TODO
-  return 0;
+  
+  return nickname?.length ?? 0;
 }
 
 // ------------------------------------------------------------

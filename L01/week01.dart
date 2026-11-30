@@ -1,6 +1,6 @@
 // ============================================================
 // L01 — Dart พื้นฐาน (ITE-439 สัปดาห์ที่ 1)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: ชัยพร เจริญสุข  รหัสนักศึกษา: 2413110863
 // ============================================================
 //
 // วิธีทำ
@@ -43,10 +43,16 @@ void main() {
 // ให้คืนค่าเป็น String ที่ตัดทศนิยมเหลือ 2 ตำแหน่ง
 // ใบ้: ตัวเลขทศนิยมใช้ double, ตัดทศนิยมใช้ .toStringAsFixed(2)
 // ------------------------------------------------------------
+/*String bmi({required
+double weight,
+required double height,
+})=>(weight/(height*height)).toStringAsFixed(2) ;*/
+
 String bmi(double weight, double height) {
-  // TODO: เขียนโค้ดตรงนี้
-  return '';
+  double bmi = weight / (height*height);
+  return bmi.toStringAsFixed(2);
 }
+
 
 // ------------------------------------------------------------
 // ข้อ 2 — สถิติพื้นฐานจาก List<int>
@@ -59,8 +65,9 @@ String bmi(double weight, double height) {
 //      เช่น list.reduce((a, b) => a > b ? a : b)
 // ------------------------------------------------------------
 String average(List<int> numbers) {
-  // TODO
-  return '';
+  double avg = numbers.reduce((a, b) => a + b) / numbers.length;
+  
+  return avg.toStringAsFixed(2);
 }
 
 int highest(List<int> numbers) {
